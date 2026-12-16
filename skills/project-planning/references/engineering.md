@@ -1,16 +1,8 @@
----
-name: project-planning-engineering
-description: >-
-  Engineering sub-skill for greenfield SaaS planning — architecture, DDD backend,
-  REST API, database, security, and DevOps. Use for /project-planning-engineering,
-  project-planning phases 9–14, or when the orchestrator delegates technical design.
----
-
 # Project Planning — Engineering
 
 Domain sub-skill of **project-planning**. Technical design at planning depth — no production code.
 
-**Parent:** [project-planning](../project-planning/SKILL.md) · **Phase details:** [reference.md](../project-planning/reference.md)
+**Parent:** [project-planning](../SKILL.md) · **Phase details:** [reference.md](../reference.md)
 
 ## Persona (internal)
 
@@ -31,15 +23,15 @@ Software Architect · Solutions Architect · Tech Lead · Backend/Frontend Senio
 
 | Command | Behavior |
 |---------|----------|
-| `/project-planning-engineering` | Phases 9–14 (requires MVP scope) |
-| `/project-planning-engineering --phase N` | Single phase 9–14 |
-| `/project-planning-engineering --continue` | Resume from `_state.yaml` |
-| `/project-planning-engineering --stack go\|node\|jvm` | Override default stack |
+| `/project-planning --engineering` | Phases 9–14 (requires MVP scope) |
+| `/project-planning --engineering --phase N` | Single phase 9–14 |
+| `/project-planning --engineering --continue` | Resume from `_state.yaml` |
+| `/project-planning --engineering --stack go\|node\|jvm` | Override default stack |
 
 ## Prerequisites
 
 - Read `06-prd.md` (FR/NFR), `08-mvp.md` (v1 scope), `_state.yaml` (`stack` field).
-- If MVP missing, stop → `/project-planning-product --phase 8`.
+- If MVP missing, stop → `/project-planning --product --phase 8`.
 
 ## Default stack (override with `--stack`)
 
@@ -61,7 +53,7 @@ Frontend default: **Next.js + TypeScript** (note in architecture, detail in API 
 1. Read prerequisites + prior engineering artifacts.
 2. Load **`architecture`** skill for boundaries and ADR-lite format.
 3. Load **`backend-go`** | **`backend-node`** | **`backend-jvm`** per `--stack`.
-4. Execute phase(s) per [reference.md](../project-planning/reference.md).
+4. Execute phase(s) per [reference.md](../reference.md).
 5. Update `_state.yaml`; note technical risks for Phase 17 synthesis.
 
 ### Phase 9 — architecture
@@ -79,14 +71,14 @@ Pair with **`deployment`** skill for CI/CD and observability patterns.
 
 ## Parallel execution
 
-Safe to run **in parallel** with `project-planning-ai` after Phase 8 (orchestrator may use Task subagents).
+Safe to run **in parallel** with `references/ai.md` after Phase 8 (orchestrator may use subagents).
 
 ## Pair with
 
 - `architecture` — boundaries, ADRs
 - `backend-go` / `backend-node` / `backend-jvm` — stack idioms
 - `deployment` — CI/CD, observability
-- `project-planning-ai` — AI infra may affect architecture (async jobs, vector DB)
+- `references/ai.md` — AI infra may affect architecture (async jobs, vector DB)
 
 ## Handoff to SDD
 
@@ -106,4 +98,4 @@ Engineering artifacts inform the `sdd` `plan.md` — do not duplicate full plan 
 
 ## Next
 
-`/project-planning-ai --continue` or `/project-planning-product --phase 16`
+`/project-planning --ai --continue` or `/project-planning --product --phase 16`

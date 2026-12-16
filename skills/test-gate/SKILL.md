@@ -1,6 +1,6 @@
 ---
 name: test-gate
-description: "Test coverage and quality gate — runs the project's test suite, diffs coverage against changed lines, flags weak tests (implementation-asserting, over-mocked, missing edge cases, flaky patterns). Use before opening a PR or when asked to /test-gate. Gives an explicit Approve / Approve with comments / Request Changes verdict."
+description: "Test coverage and quality gate: runs test suite, diffs coverage on changed lines, flags weak or over-mocked tests with explicit verdict. Use pre-PR or for /test-gate."
 ---
 
 # /test-gate

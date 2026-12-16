@@ -1,10 +1,6 @@
 ---
 name: pr-create
-description: >-
-  AI-first pull request workflow: understand the feature, review branch diff as a
-  senior reviewer, propose remediations with trade-offs, then optionally commit,
-  push, and open the PR using the project's PR template. Use for /pr-create,
-  "create PR", "review before PR", or "ship this branch".
+description: "Interactive PR workflow (review -> fix -> gitleaks -> commit/push/PR), plus --resolve mode to auto-fix safe mechanical findings on open PRs. Use for /pr-create, shipping a branch, or auto-fixing a PR."
 ---
 
 # PR Create (AI-first)
@@ -13,7 +9,8 @@ End-to-end **review → fix → ship** workflow. The agent does the analysis; th
 
 **Review rubric:** [reference.md](reference.md)  
 **Review report template:** [templates/review-report.md](templates/review-report.md)  
-**Fallback PR template:** [templates/default-pr-template.md](templates/default-pr-template.md)
+**Fallback PR template:** [templates/default-pr-template.md](templates/default-pr-template.md)  
+**Resolve mode (existing open PR):** [references/resolve.md](references/resolve.md) — load on `/pr-create --resolve` (or "auto-fix this PR and push") to review an open PR, auto-fix safe mechanical findings in small verified commits, push to the PR branch, and escalate Blocking/High/security/contract findings to the user.
 
 ## Hard rules
 
@@ -197,7 +194,7 @@ If user approved adding a missing template to the repo, commit it in a separate 
 | Situation | Load |
 |-----------|------|
 | One-shot review with no ship workflow (no commit/push/PR) | `pr-review` — same lens table and rigor, read-only report |
-| PR already open; want findings auto-fixed and pushed without per-fix approval | `pr-resolve` — same review, auto-fixes only safe/mechanical findings, escalates the rest |
+| PR already open; want findings auto-fixed and pushed without per-fix approval | `--resolve` mode ([references/resolve.md](references/resolve.md)) — same review, auto-fixes only safe/mechanical findings, escalates the rest |
 | Diff touches UI files | `design-gate` Mode B — token/responsive/a11y/dynamic QA, see Phase 2 |
 | Split oversized branch | `agentic-engineer-it` (minimal reviewable units) |
 | Feature needs end-to-end evidence across variants before shipping | `feature-e2e-test` |

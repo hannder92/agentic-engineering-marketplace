@@ -1,6 +1,6 @@
 ---
 name: api-standards
-description: "Cross-language API design standards for REST/GraphQL — resource modeling, versioning, pagination, error format, idempotency, backward compatibility. Use when designing or reviewing an API surface, or as the anchor reference when /pr-review evaluates the APIs lens."
+description: "Cross-language REST/GraphQL API design standards: resource modeling, versioning, pagination, error contracts, idempotency, and backward compatibility. Use when designing or reviewing APIs."
 ---
 
 # API design standards

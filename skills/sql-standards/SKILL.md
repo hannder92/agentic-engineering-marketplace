@@ -1,6 +1,6 @@
 ---
 name: sql-standards
-description: "SQL and relational schema standards, PostgreSQL first: schema design, constraints, indexes, query correctness, transactions, safe migrations, security. Use when writing or reviewing .sql files, migrations, Prisma schemas, or raw queries."
+description: "SQL and relational schema standards (PostgreSQL first): constraints, indexes, query correctness, transactions, safe reversible migrations. Use for .sql files, migrations, or ORM schemas."
 ---
 
 # SQL standards

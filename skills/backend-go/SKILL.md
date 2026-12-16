@@ -1,6 +1,6 @@
 ---
 name: backend-go
-description: Designs and implements Go backend services including HTTP and gRPC APIs, PostgreSQL persistence, concurrency, and observability. Use when the codebase uses Go modules, .go files, Gin, Echo, Fiber, gRPC, sqlc, pgx, or the user mentions Go backend work.
+description: "Go backend services: HTTP/gRPC APIs, PostgreSQL persistence (sqlc/pgx), Gin/Echo/Fiber, concurrency, and observability. Use for Go modules and .go server code."
 ---
 
 # Backend Go

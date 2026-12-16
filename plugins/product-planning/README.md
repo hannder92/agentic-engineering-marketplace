@@ -1,15 +1,11 @@
 # Product Planning (`product-planning`)
 
-Go/no-go product evaluation and greenfield SaaS planning across business strategy, UX/UI flows, technical architecture, and AI/agent design.
+Go/no-go product evaluation and greenfield SaaS planning pack with progressive product, UX/PRD, architecture/engineering, and AI domain slices.
 
-## Included Skills (6)
+## Included Skills (2)
 
 - `project-evaluate`
 - `project-planning`
-- `project-planning-product`
-- `project-planning-ux`
-- `project-planning-engineering`
-- `project-planning-ai`
 
 ## Install
 

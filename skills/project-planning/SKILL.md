@@ -1,11 +1,6 @@
 ---
 name: project-planning
-description: >-
-  Generates a critical, AI-first SaaS planning pack from a product idea — discovery,
-  validation, business model, UX, PRD, epics, MVP, architecture, backend, API, data,
-  security, DevOps, AI/agents, roadmap, risks, and execution plan. Use for
-  /project-planning, SaaS idea analysis, greenfield product planning, or pre-SDD
-  product discovery. Run /project-evaluate first when the goal is go/no-go only.
+description: "AI-first greenfield SaaS planning pack across product, UX/PRD, architecture/engineering, and AI slices (--product|--ux|--engineering|--ai|--quick). Use for /project-planning or pre-SDD discovery."
 ---
 
 # Project Planning
@@ -16,18 +11,18 @@ AI-first, **critically skeptical** planning for greenfield SaaS ideas. Produces 
 
 **Canonical phase details:** [reference.md](reference.md) · **Output skeleton:** [templates/plan-pack-index.md](templates/plan-pack-index.md)
 
-## Sub-skills (domain agents)
+## Domain slices (progressive references)
 
-Delegate phase work to domain sub-skills. Load the sub-skill for owned phases; orchestrator coordinates handoffs and verdict.
+Load only the domain reference for the phases being executed; orchestrator coordinates handoffs and verdict.
 
-| Sub-skill | Phases | Invoke |
-|-----------|--------|--------|
-| `project-planning-product` | 0–3, 7–8, 16–18, 17, 99 | `/project-planning-product` |
-| `project-planning-ux` | 4–6 | `/project-planning-ux` |
-| `project-planning-engineering` | 9–14 | `/project-planning-engineering` |
-| `project-planning-ai` | 15 | `/project-planning-ai` |
+| Slice | Phases | Reference | Invoke |
+|---|---|---|---|
+| Product & business | 0–3, 7–8, 16–18, 99 | [references/product.md](references/product.md) | `/project-planning --product` |
+| UX, UI & PRD | 4–6 | [references/ux.md](references/ux.md) | `/project-planning --ux` |
+| Architecture → DevOps | 9–14 | [references/engineering.md](references/engineering.md) | `/project-planning --engineering` |
+| AI & agents | 15 | [references/ai.md](references/ai.md) | `/project-planning --ai` |
 
-Direct sub-skill invocation skips orchestrator sequencing but uses the same `output_dir` and `_state.yaml`.
+Direct slice invocation skips orchestrator sequencing but uses the same `output_dir` and `_state.yaml`.
 
 ## Invocation
 
@@ -35,27 +30,28 @@ Direct sub-skill invocation skips orchestrator sequencing but uses the same `out
 |---------|----------|
 | `/project-evaluate "idea"` | **Go/no-go only** — use before planning |
 | `/project-evaluate --plan docs/plans/{slug}/` | Stress-test existing pack |
-| `/project-planning "idea"` | Full pack via sub-skills (Phases 0–18) |
-| `/project-planning --quick "idea"` | `project-planning-product` only (0–3 + verdict) |
-| `/project-planning --phase N "idea"` | Route to owning sub-skill |
+| `/project-planning "idea"` | Full pack across all slices (Phases 0–18) |
+| `/project-planning --quick "idea"` | Product slice only (Phases 0–3 + verdict) |
+| `/project-planning --product\|--ux\|--engineering\|--ai` | Run a single domain slice |
+| `/project-planning --phase N "idea"` | Route to owning domain slice |
 | `/project-planning --continue` | Resume from `_state.yaml` |
-| `/project-planning --parallel` | After Phase 8, run engineering + AI sub-skills concurrently |
+| `/project-planning --parallel` | After Phase 8, run engineering + AI slices concurrently |
 
 **Arguments:** idea description (required unless `--continue`). Optional: `--stack go\|node\|jvm`, `--output docs/plans/{slug}/`, `--single-doc`, `--parallel`.
 
 ## Orchestration sequence (full pack)
 
 ```text
-1. project-planning-product     → Phases 0–3
+1. references/product.md          → Phases 0–3
    └─ Gate: Kill if viability ≤2 AND desirability ≤2 (unless --force)
-2. project-planning-ux          → Phases 4–6
-3. project-planning-product     → Phases 7–8
-4. project-planning-engineering + project-planning-ai  → Phases 9–14 + 15
-   └─ Sequential default; --parallel uses Task subagents
-5. project-planning-product     → Phases 16–18 + 99-verdict
+2. references/ux.md               → Phases 4–6
+3. references/product.md          → Phases 7–8
+4. references/engineering.md + references/ai.md → Phases 9–14 + 15
+   └─ Sequential default; --parallel uses subagents
+5. references/product.md          → Phases 16–18 + 99-verdict
 ```
 
-When executing as orchestrator: load each sub-skill's `SKILL.md` before its phases; do not duplicate sub-skill rules in chat.
+When executing as orchestrator: load each slice's reference before its phases; do not duplicate slice rules in chat.
 
 ## Persona (internal — do not dump role list in output)
 
@@ -112,12 +108,12 @@ Route each phase to its sub-skill (see table above). **Read [reference.md](refer
 
 **Phase routing:**
 
-| Phase(s) | Load sub-skill |
-|----------|----------------|
-| 0–3, 7–8, 16–18, 17, 99 | `project-planning-product` |
-| 4–6 | `project-planning-ux` |
-| 9–14 | `project-planning-engineering` + `architecture` + `backend-*` |
-| 15 | `project-planning-ai` + `ai-engineering` |
+| Phase(s) | Load reference + companion skills |
+|----------|-----------------------------------|
+| 0–3, 7–8, 16–18, 99 | [references/product.md](references/product.md) |
+| 4–6 | [references/ux.md](references/ux.md) |
+| 9–14 | [references/engineering.md](references/engineering.md) + `architecture` + `backend-*` |
+| 15 | [references/ai.md](references/ai.md) + `ai-engineering` |
 
 | Phase | Artifact | Skip when |
 |-------|----------|-----------|

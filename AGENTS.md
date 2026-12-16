@@ -12,7 +12,7 @@ Map for coding agents contributing to `agentic-engineering-marketplace`.
 ## Rules
 
 - Never duplicate skill files inside `plugins/`; always symlink to `../../../skills/<name>`.
-- Keep all skills English-only, host-neutral (works across Claude Code, OpenAI Codex, and Gemini CLI / Antigravity), under 500 lines, and with descriptions under 1024 characters.
+- Keep all skills English-only, host-neutral (works across Claude Code, OpenAI Codex, and Gemini CLI / Antigravity), under 500 lines, and with trigger descriptions under 260 characters.
 - Do not add unknown top-level fields to `plugins/<bundle>/plugin.json` (Antigravity silently discards them).
 - Every skill under `skills/` must belong to exactly one bundle in `plugins/`.
 

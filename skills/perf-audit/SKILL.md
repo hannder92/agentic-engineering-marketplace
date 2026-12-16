@@ -1,6 +1,6 @@
 ---
 name: perf-audit
-description: "Performance audit for web (Core Web Vitals, bundle size, caching) and backend (queries, allocations, hot paths) code. Use before merging performance-sensitive changes or when asked to /perf-audit. Produces a prioritized action list, not a wall of micro-optimizations."
+description: "Prioritized performance audit for web (Core Web Vitals, bundle size, caching) and backend (N+1 queries, indexes, allocations, hot paths). Use pre-merge or for /perf-audit."
 ---
 
 # /perf-audit

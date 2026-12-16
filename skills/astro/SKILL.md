@@ -1,10 +1,6 @@
 ---
 name: astro
-description: Skill for building with the Astro web framework. Helps create Astro components and pages, configure SSR adapters, set up content collections, deploy static sites, and manage project structure and CLI commands. Use when the user needs to work with Astro, mentions .astro files, asks about static site generation (SSG), islands architecture, content collections, or deploying an Astro project.
-license: MIT
-metadata: 
-  authors: "Astro Team"
-  version: "0.0.1"
+description: "Build and deploy Astro web apps: .astro components, islands architecture, SSR adapters, content collections, and static sites. Use when working with Astro or .astro files."
 ---
 
 # Astro Usage Guide

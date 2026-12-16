@@ -29,7 +29,7 @@ FORBIDDEN_HOST_LEAKS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bbrowser MCP\b", re.IGNORECASE),
 )
 MAX_SKILL_LINES = 500
-MAX_DESCRIPTION_CHARS = 1024
+MAX_DESCRIPTION_CHARS = 260
 
 
 @dataclass(frozen=True, slots=True)
@@ -240,7 +240,8 @@ def main() -> int:
         return 1
 
     print(
-        f"OK: validated {len(canonical_skills)} canonical skills across 6 plugin bundles "
+        f"OK: validated {len(canonical_skills)} canonical skills across "
+        f"{len(list((repo_root / 'plugins').iterdir()))} plugin bundles "
         "(Antigravity + Claude Code + Codex + skills.sh manifests)."
     )
     return 0

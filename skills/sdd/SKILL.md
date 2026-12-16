@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Lean spec-driven delivery for a feature: sizes the work, writes only the artifacts that size needs (none for XS/S; spec.md + plan.md for M/L), gets one human approval, then implements test-first with deterministic verification, runs isolated review/E2E checks, and ships through a reviewed PR. Feature folders are change deltas whose acceptance criteria map to tests and drift is fixed in the same PR. Use for /sdd, when starting a non-trivial feature, when the user wants specs or acceptance-criteria traceability, or when continuing a feature folder under specs/ (including legacy 1-spec/2-plan/3-test-plan/4-tasks folders)."
+description: "Lean spec-driven delivery: sizes work (XS/S no docs; M/L spec.md + plan.md), one approval, test-first slices, E2E/eval verification, PR ship. Use for /sdd, traceable specs, or specs/ folders."
 ---
 
 # SDD — lean spec-driven delivery
@@ -27,7 +27,7 @@ Write `spec.md` from [templates/spec.md](templates/spec.md):
 - Problem, goals, non-goals; acceptance criteria as testable statements with stable IDs (`AC-1`, `AC-2`…), written without technology.
 - Edge cases and failure behavior as ACs, not prose.
 - Open questions numbered. Ask the user only those that change scope or behavior, one batch, with a recommended answer for each. Resolve the rest with a stated default.
-- L only: users and moments, a short benchmark of how others solve it, UI intent. Use `project-planning-ux` for depth when the feature is a whole product area.
+- L only: users and moments, a short benchmark of how others solve it, UI intent. Use `project-planning --ux` for depth when the feature is a whole product area.
 
 ## 3. Plan (M/L)
 

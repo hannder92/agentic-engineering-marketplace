@@ -1,6 +1,6 @@
 ---
 name: evals-scaffold
-description: "Sets up a minimal, repo-specific eval suite (fixed tasks + results log) to measure whether an agent/skill/config change actually helps, instead of judging by impression. Use when asked to /evals-scaffold, to set up evals for a project, or to establish an agent-quality baseline before changing skills/AGENTS.md/permissions."
+description: "Sets up a minimal repo-specific eval suite (fixed tasks + results log) in isolated worktrees to measure agent/skill/prompt changes against a baseline. Use for /evals-scaffold."
 ---
 
 # /evals-scaffold

@@ -1,6 +1,6 @@
 ---
 name: backend-jvm
-description: Designs and implements Java and Kotlin backend services with Spring Boot or Ktor, JPA or Exposed persistence, and JVM testing practices. Use when the codebase uses Java, Kotlin, Gradle, Maven, Spring, JPA, Ktor, coroutines, or JVM server-side changes.
+description: "Java and Kotlin backend services: Spring Boot or Ktor, JPA or Exposed persistence, coroutines, and JVM testing. Use for .java/.kt server-side or Gradle/Maven services."
 ---
 
 # Backend JVM

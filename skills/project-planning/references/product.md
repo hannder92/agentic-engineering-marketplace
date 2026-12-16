@@ -1,17 +1,8 @@
----
-name: project-planning-product
-description: >-
-  Product and business sub-skill for greenfield SaaS planning — red team, discovery,
-  validation, business model, epics, MVP, roadmap, risks, and execution plan.
-  Use for /project-planning-product, project-planning phases 0–3 and 7–8 and 16–18,
-  or when the orchestrator delegates business/product work.
----
-
 # Project Planning — Product & Business
 
 Domain sub-skill of **project-planning**. Critical, AI-first business analysis — not cheerleading.
 
-**Parent:** [project-planning](../project-planning/SKILL.md) · **Phase details:** [reference.md](../project-planning/reference.md)
+**Parent:** [project-planning](../SKILL.md) · **Phase details:** [reference.md](../reference.md)
 
 ## Persona (internal)
 
@@ -35,10 +26,10 @@ Product Manager · Product Owner · Growth PM · Startup Founder · Market Analy
 
 | Command | Behavior |
 |---------|----------|
-| `/project-planning-product "idea"` | Phases 0–3 + verdict |
-| `/project-planning-product --full "idea"` | All owned phases + verdict |
-| `/project-planning-product --phase N` | Single phase (must be in owned list) |
-| `/project-planning-product --continue` | Resume from `_state.yaml` |
+| `/project-planning --product "idea"` | Phases 0–3 + verdict |
+| `/project-planning --product --full "idea"` | All owned phases + verdict |
+| `/project-planning --product --phase N` | Single phase (must be in owned list) |
+| `/project-planning --product --continue` | Resume from `_state.yaml` |
 
 Requires `output_dir` bootstrap from parent skill unless `--continue`.
 
@@ -53,7 +44,7 @@ Requires `output_dir` bootstrap from parent skill unless `--continue`.
 ## Workflow
 
 1. Read `_state.yaml`, `assumption-register.md`, prior artifacts in `output_dir`.
-2. Execute requested phase(s) per [reference.md](../project-planning/reference.md).
+2. Execute requested phase(s) per [reference.md](../reference.md).
 3. Update `_state.yaml` (`completed_phases`, `current_phase`, `verdict` if final).
 4. Append assumptions; journal entry in `README.md`.
 
@@ -71,9 +62,9 @@ Write when completing `--full`, parent orchestrator handoff, or after Phase 0 ki
 
 ## Pair with
 
-- `project-planning-ux` — after Phase 3, before Phase 7 (needs PRD from UX)
-- `project-planning-engineering` — after Phase 8
-- `project-planning-ai` — after Phase 8 (parallel with engineering OK)
+- `references/ux.md` — after Phase 3, before Phase 7 (needs PRD from UX)
+- `references/engineering.md` — after Phase 8
+- `references/ai.md` — after Phase 8 (parallel with engineering OK)
 
 ## Handoff to SDD
 
@@ -97,6 +88,6 @@ Extract brief from `06-prd.md` + `08-mvp.md`. List open `A-NNN` blocking sign-of
 
 | Context | Command |
 |---------|---------|
-| Need UX/PRD | `/project-planning-ux --continue` |
+| Need UX/PRD | `/project-planning --ux --continue` |
 | Full pack resume | `/project-planning --continue` |
 | Ready to build | `/sdd` |

@@ -2,7 +2,7 @@
   "name": "backend-infra",
   "displayName": "Backend & Infrastructure",
   "description": "Backend service engineering for Node/TypeScript, Go, and JVM stacks, plus REST/GraphQL API design, observability, CI/CD deployment, and LLM/RAG integration.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Johann Medina"
   },

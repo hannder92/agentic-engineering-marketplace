@@ -1,8 +1,8 @@
 {
   "name": "product-planning",
   "displayName": "Product Planning",
-  "description": "Go/no-go product evaluation and greenfield SaaS planning across business strategy, UX/UI flows, technical architecture, and AI/agent design.",
-  "version": "1.0.0",
+  "description": "Go/no-go product evaluation and greenfield SaaS planning pack with progressive product, UX/PRD, architecture/engineering, and AI domain slices.",
+  "version": "1.1.0",
   "author": {
     "name": "Johann Medina"
   },

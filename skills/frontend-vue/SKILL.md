@@ -1,6 +1,6 @@
 ---
 name: frontend-vue
-description: Designs and implements Vue 3 frontend applications using the Composition API, script setup, Pinia state management, and Vite tooling. Use when the codebase has .vue Single-File Components, a Vue/Nuxt package.json, or Pinia stores, and there is no React/Next.js primary runtime — for React/Next.js work use frontend-engineering instead.
+description: "Vue 3 frontend engineering: Composition API, script setup, Pinia state, and Vite tooling. Use for .vue SFCs, Vue/Nuxt repos, or Pinia stores (use frontend-engineering for React/Next.js)."
 ---
 
 # Frontend Vue

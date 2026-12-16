@@ -1,7 +1,7 @@
 {
   "name": "quality-gates",
-  "version": "1.0.0",
-  "description": "Pre-code design review, multi-disciplinary PR review and ship loop, automated E2E variant testing, diff-coverage gating, and web/backend performance audits.",
+  "version": "1.1.0",
+  "description": "Pre-code design review, read-only PR audit, interactive PR ship/auto-resolve workflow, automated E2E variant testing, diff-coverage gating, and performance audits.",
   "author": {
     "name": "Johann Medina"
   },

@@ -1,16 +1,8 @@
----
-name: project-planning-ai
-description: >-
-  AI and agents sub-skill for greenfield SaaS planning — LLM use cases, agentic
-  architecture, RAG, prompts, evaluation, and AI risk. Use for /project-planning-ai,
-  project-planning phase 15, or when the orchestrator delegates AI design.
----
-
 # Project Planning — AI & Agents
 
 Domain sub-skill of **project-planning**. AI-first but **skeptical** — reject gimmicks.
 
-**Parent:** [project-planning](../project-planning/SKILL.md) · **Phase details:** [reference.md](../project-planning/reference.md)
+**Parent:** [project-planning](../SKILL.md) · **Phase details:** [reference.md](../reference.md)
 
 ## Persona (internal)
 
@@ -28,8 +20,8 @@ Contributes **AI/model risks** to `17-risks.md` (synthesized by product sub-skil
 
 | Command | Behavior |
 |---------|----------|
-| `/project-planning-ai` | Phase 15 |
-| `/project-planning-ai --continue` | Resume from `_state.yaml` |
+| `/project-planning --ai` | Phase 15 |
+| `/project-planning --ai --continue` | Resume from `_state.yaml` |
 
 ## Prerequisites
 
@@ -50,7 +42,7 @@ Contributes **AI/model risks** to `17-risks.md` (synthesized by product sub-skil
 
 1. Read prerequisites + `assumption-register.md`.
 2. Load **`ai-engineering`** skill for provider abstraction, RAG, agentic patterns.
-3. Execute Phase 15 per [reference.md](../project-planning/reference.md).
+3. Execute Phase 15 per [reference.md](../reference.md).
 4. Update `_state.yaml`; append AI assumptions to register.
 
 ### Deliverable sections (`15-ai-agents.md`)
@@ -68,13 +60,13 @@ Contributes **AI/model risks** to `17-risks.md` (synthesized by product sub-skil
 
 ## Parallel execution
 
-Safe to run **in parallel** with `project-planning-engineering` after Phase 8.
+Safe to run **in parallel** with `references/engineering.md` after Phase 8.
 
 ## Pair with
 
 - `ai-engineering` — production patterns
 - `agentic-engineer-it` — coding-agent loops and task scoping (internal tooling only)
-- `project-planning-engineering` — vector DB, async workers, API endpoints
+- `references/engineering.md` — vector DB, async workers, API endpoints
 
 ## Handoff to SDD
 
@@ -95,4 +87,4 @@ Suggest `/sdd` with AI ACs from `15-ai-agents.md` evaluation section.
 
 ## Next
 
-`/project-planning-product --phase 16` or `/project-planning --continue`
+`/project-planning --product --phase 16` or `/project-planning --continue`

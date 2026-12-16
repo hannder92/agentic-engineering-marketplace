@@ -1,6 +1,6 @@
 ---
 name: observability-standards
-description: "Cross-language standards for metrics, logging, tracing, alerting, and SLOs — RED/USE method, SLI/SLO definition, alert quality, dashboard design. Use when designing instrumentation for a service, or as the anchor reference when /pr-review evaluates the Observability lens."
+description: "Cross-language observability standards: RED/USE metrics, structured logging, tracing, SLIs/SLOs, and alert quality. Use when instrumenting services or reviewing observability."
 ---
 
 # Observability standards

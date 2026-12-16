@@ -1,6 +1,6 @@
 ---
 name: design-gate
-description: "Design & architecture quality gate. Primary mode: validates a feature's PLAN/spec/decisions before it's built — architecture fit, completeness, tradeoffs, risk, consistency with project conventions — acting as a design analyst against the highest quality bar. Secondary mode (frontend projects only): a pre-PR static + dynamic UI-consistency check on an already-implemented diff. Use before starting a non-trivial feature, before /pr-create on a UI diff, or when asked to /design-gate. Gives an explicit Approve / Approve with comments / Request Changes verdict, like /pr-review."
+description: "Design and architecture gate: Mode A validates plans/specs before coding; Mode B audits UI diffs (tokens, responsive, a11y, browser QA). Use before non-trivial builds, pre-PR UI diffs, or /design-gate."
 ---
 
 # /design-gate

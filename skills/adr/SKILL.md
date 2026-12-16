@@ -1,6 +1,6 @@
 ---
 name: adr
-description: "Generate an Architecture Decision Record for a non-trivial technical decision — captures context, decision, alternatives considered, and consequences. Use when asked to /adr, or proactively suggest it after a significant architectural choice is made in conversation."
+description: "Generates an Architecture Decision Record capturing context, options considered, decision, and consequences. Use for /adr or after costly-to-reverse technical choices."
 ---
 
 # /adr

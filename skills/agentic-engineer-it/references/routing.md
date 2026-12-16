@@ -1,8 +1,3 @@
----
-name: fullstack-orchestration
-description: Routes multi-layer engineering work across backend, frontend, architecture, deployment, and AI skills. Use when a task spans more than one layer, when planning full-stack implementation, or when the user asks which skills or verification steps apply.
----
-
 # Full-Stack Orchestration
 
 Use this skill first for non-trivial work that crosses layers or runtimes.
@@ -43,7 +38,7 @@ Load **at most 3 domain skills** unless the user requests a full audit.
 5. deployment       → only when shipping or changing runtime/CI
 ```
 
-**Planning sub-skills** (when `/project-planning` delegates): `project-planning-product` · `project-planning-ux` · `project-planning-engineering` · `project-planning-ai`.
+**Planning slices** (via `/project-planning`): `--product` · `--ux` · `--engineering` · `--ai` (`project-planning/references/`).
 
 **Stop and re-spec** if: wrong assumption about stack, missing env/secrets, breaking migration without rollback, or ambiguous API contract.
 

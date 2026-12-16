@@ -1,6 +1,6 @@
 ---
 name: rust-standards
-description: "Idiomatic Rust standards for writing and reviewing Rust code — ownership, error handling, trait design, async, testing, tooling. Use when writing or reviewing .rs files, or as the anchor reference when /pr-review evaluates a Rust diff."
+description: "Idiomatic Rust standards: ownership, error handling, traits, async, testing, and Clippy/Cargo tooling. Use when writing or reviewing .rs files."
 ---
 
 # Rust standards

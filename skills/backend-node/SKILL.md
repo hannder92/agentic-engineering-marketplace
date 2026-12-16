@@ -1,6 +1,6 @@
 ---
 name: backend-node
-description: Designs and implements Node.js and TypeScript backend services including REST APIs, BFF layers, Prisma or TypeORM persistence, and Express, Fastify, Nest, or Hono stacks. Use when the codebase uses package.json server scripts, NestJS, Fastify, Hono, Prisma, or TypeScript API routes without a Go/JVM primary runtime.
+description: "Node.js and TypeScript backend services: REST/BFF APIs, Prisma/TypeORM persistence, Express/Fastify/Nest/Hono, Next.js server actions. Use for TS/Node server work."
 ---
 
 # Backend Node / TypeScript

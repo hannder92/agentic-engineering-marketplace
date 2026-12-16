@@ -1,9 +1,6 @@
 ---
 name: project-evaluate
-description: >-
-  Evaluates existing products (code, UX, client interactions) and SaaS ideas —
-  improvement backlog IMP-NNN or go/no-go verdict. Use for /project-evaluate,
-  product audit, UX review, level-up recommendations, or before /project-planning.
+description: "Evaluates existing products (code, UX, flows) or SaaS ideas, producing a prioritized IMP backlog or go/no-go verdict. Use for /project-evaluate or before /project-planning."
 ---
 
 # Project Evaluate
@@ -78,7 +75,7 @@ Run exploration; **cite file paths** for every finding.
 | Visual / UX quality | `frontend-design` (project skill if present) |
 | a11y | `design-gate` (Mode B; or host a11y skill if installed) |
 | Backend | `architecture` + matching `backend-*` |
-| Full stack | `fullstack-orchestration` |
+| Full stack | `agentic-engineer-it` (`references/routing.md`) |
 
 ### Output (`docs/evaluations/{slug}/`)
 

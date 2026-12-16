@@ -1,17 +1,8 @@
----
-name: project-planning-ux
-description: >-
-  UX/UI sub-skill for greenfield SaaS planning — user journeys, flows, sitemap,
-  wireframes, design system direction, and functional PRD. Use for
-  /project-planning-ux, project-planning phases 4–6, or when the orchestrator
-  delegates experience design work.
----
-
 # Project Planning — UX & Product Requirements
 
 Domain sub-skill of **project-planning**. Experience design and functional PRD without implementation technology.
 
-**Parent:** [project-planning](../project-planning/SKILL.md) · **Phase details:** [reference.md](../project-planning/reference.md)
+**Parent:** [project-planning](../SKILL.md) · **Phase details:** [reference.md](../reference.md)
 
 ## Persona (internal)
 
@@ -29,13 +20,13 @@ UX Researcher · UX Designer · UI Designer · Product Owner (requirements). Syn
 
 | Command | Behavior |
 |---------|----------|
-| `/project-planning-ux "idea"` | Phases 4–6 (requires `01-discovery.md` or inline idea) |
-| `/project-planning-ux --phase N` | Single phase 4, 5, or 6 |
-| `/project-planning-ux --continue` | Resume from `_state.yaml` |
+| `/project-planning --ux "idea"` | Phases 4–6 (requires `01-discovery.md` or inline idea) |
+| `/project-planning --ux --phase N` | Single phase 4, 5, or 6 |
+| `/project-planning --ux --continue` | Resume from `_state.yaml` |
 
 ## Prerequisites
 
-- **Phase 4+:** Read `01-discovery.md` (ICP, personas, problem). If missing, run `/project-planning-product --phase 1` first or extract from `_state.yaml` idea field.
+- **Phase 4+:** Read `01-discovery.md` (ICP, personas, problem). If missing, run `/project-planning --product --phase 1` first or extract from `_state.yaml` idea field.
 - **Phase 6:** Read `04-ux-experience.md` and `05-ui.md`.
 
 ## Non-negotiables
@@ -49,7 +40,7 @@ UX Researcher · UX Designer · UI Designer · Product Owner (requirements). Syn
 ## Workflow
 
 1. Read `_state.yaml`, `01-discovery.md`, `assumption-register.md`.
-2. Execute phase(s) per [reference.md](../project-planning/reference.md).
+2. Execute phase(s) per [reference.md](../reference.md).
 3. Update `_state.yaml`; journal in `README.md`.
 
 ### PRD (Phase 6) — SDD handoff shape
@@ -74,11 +65,11 @@ P0: ... | P1: ... | Emotional target: ...
 ## Pair with
 
 - `sdd` (L size) — per-feature discovery **inside** an existing product (not greenfield)
-- `project-planning-product` — provides discovery input; receives PRD for epics/MVP
+- `references/product.md` — provides discovery input; receives PRD for epics/MVP
 
 ## Handoff
 
-- **Up:** `/project-planning-product --phase 7` (epics from PRD)
+- **Up:** `/project-planning --product --phase 7` (epics from PRD)
 - **Down:** `/sdd` with `docs/plans/{slug}/06-prd.md` as the source for `spec.md`
 
 ## Self-check
@@ -91,4 +82,4 @@ P0: ... | P1: ... | Emotional target: ...
 
 ## Next
 
-`/project-planning-product --phase 7` → `/project-planning --continue`
+`/project-planning --product --phase 7` → `/project-planning --continue`

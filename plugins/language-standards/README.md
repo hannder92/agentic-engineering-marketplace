@@ -4,20 +4,20 @@ Idiomatic language standards and review checklists for TypeScript, Python, Go, J
 
 ## Included Skills (8)
 
-- `typescript-standards`
-- `python-standards`
 - `go-standards`
 - `java-standards`
 - `kotlin-standards`
+- `python-standards`
 - `rust-standards`
-- `sql-standards`
 - `shell-standards`
+- `sql-standards`
+- `typescript-standards`
 
 ## Install
 
 - **Claude Code:** `/plugin install language-standards@agentic-engineering`
 - **Universal CLI (`skills.sh` / Codex / Gemini CLI / Antigravity):**
   ```bash
-  npx skills add hannder92/agentic-engineering-marketplace --skill typescript-standards
+  npx skills add hannder92/agentic-engineering-marketplace --skill go-standards
   ```
 - **Antigravity local plugin:** copy or symlink `plugins/language-standards/` into `~/.gemini/config/plugins/language-standards/` (or workspace `.agents/plugins/language-standards/`).

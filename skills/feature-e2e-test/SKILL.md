@@ -1,6 +1,6 @@
 ---
 name: feature-e2e-test
-description: Tests one feature end to end across all of its meaningful variants — derives a variant matrix (roles, states, inputs, boundaries, errors, devices, locales, concurrency), automates the highest-value paths as real E2E/integration tests, drives the running app to confirm behavior, and reports a pass/fail matrix with evidence. Use when asked to test a feature "from start to finish", "all its variants/cases", for /feature-e2e-test, before shipping a user-facing feature, or when unit tests pass but nobody has exercised the real flow. Not for coverage-of-diff audits (use test-gate); SDD features seed it with their acceptance criteria (sdd).
+description: "End-to-end feature testing across a variant matrix (roles, states, inputs, errors, devices) with automated tests and evidence report. Use for /feature-e2e-test or before shipping user-facing features."
 ---
 
 # Feature E2E Test

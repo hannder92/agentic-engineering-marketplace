@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: "Perform a rigorous multi-disciplinary code review of the current branch's diff (staff engineer, backend, architect, tech lead, performance, security, SRE, QA, DB, API, product, and clean-code/SOLID/DDD/TDD reviewer). Use before opening a PR or when asked to /pr-review. Not a lint pass — evaluates intent, tradeoffs, project consistency, and gives an explicit Approve / Approve with comments / Request Changes verdict."
+description: "Multi-disciplinary read-only code review of a branch diff (architecture, security, DB, API, perf, testing) with Approve/Request Changes verdict. Use before opening a PR or for /pr-review."
 ---
 
 # /pr-review
@@ -207,4 +207,4 @@ When relevant, note in section 4 (Future risks) or section 7 that the user may w
 - Diff touches hot paths, queries, or bundle-affecting code → `/perf-audit` (Core Web Vitals / backend query & allocation audit).
 - Diff's test coverage looks thin on Phase 3's Testing lens → `/test-gate` (coverage-vs-changed-lines diff, test-quality checks).
 - User wants an interactive review → fix → ship workflow instead of a one-shot audit → `/pr-create`, which reuses this skill's Phase 3 lens table and severity scale — don't hand the user two different rubrics for the same diff.
-- User wants findings auto-fixed and pushed to an already-open PR without approving each one → `/pr-resolve`, which runs this exact review then auto-fixes only the safe/mechanical findings, escalating the rest.
+- User wants findings auto-fixed and pushed to an already-open PR without approving each one → `/pr-create --resolve`, which runs this exact review then auto-fixes only the safe/mechanical findings, escalating the rest.

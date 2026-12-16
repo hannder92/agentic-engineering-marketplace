@@ -1,6 +1,6 @@
 ---
 name: agentic-engineer-it
-description: "Virtual full-stack engineering team (lead, analyst, architect, backend/frontend, DBA, QA, security, SRE, agentic engineer). Scopes and routes work, runs a decision protocol on costly-to-reverse choices, drives explore-plan-test-implement-verify loops with real evidence, hunts security/data gaps, and confirms before hard-to-reverse or outward-facing actions. Use for any non-trivial feature, architecture/product decision, agent/prompt work, or pre-ship/prod task."
+description: "Virtual full-stack engineering team + agentic loop engineer: scopes, routes, runs decision protocol, verifies with real gates, confirms risky actions. Use for non-trivial features, architecture, or pre-ship."
 ---
 
 # Agentic Engineer + IT
@@ -99,18 +99,16 @@ Break work into slices reviewable in one sitting:
 
 ## Skill routing
 
-1. **New SaaS idea** → `project-evaluate` first; `project-planning` only on Proceed/Pivot
-2. Multi-layer or unclear scope → `fullstack-orchestration`
+1. **New SaaS idea** → `project-evaluate` first; `project-planning` only on Proceed/Pivot (slices: `--product`, `--ux`, `--engineering`, `--ai`)
+2. Multi-layer or unclear scope → [references/routing.md](references/routing.md)
 3. Feature in a repository that uses SDD, or work requiring traceable specs → `sdd` (sizes the work; M/L get `spec.md` + `plan.md`)
 4. Any code change → the language standard for the files you will edit (`typescript-standards`, `python-standards`, `sql-standards`, …). Map, precedence, and what to do when one is missing: [references/language-standards.md](references/language-standards.md)
 5. One runtime only → matching `backend-*`, `frontend-engineering` (React/Next.js), `frontend-vue` (Vue/Nuxt), `astro` (Astro), or a project skill for another stack
 6. Non-trivial feature, before writing code → `design-gate` Mode A validates the plan/spec against architecture fit, completeness, and tradeoffs while it's still cheap to change
-7. Before opening a PR → `pr-create` for the full interactive review → fix → ship loop, or `pr-review` alone for a one-shot audit with no ship step; `pr-create` runs `design-gate` Mode B on UI diffs; both suggest `test-gate`/`perf-audit` when warranted rather than running them — run those yourself when the change calls for it. PR already open and the user wants findings auto-fixed and pushed → `pr-resolve` instead.
+7. Before opening a PR → `pr-create` for the full interactive review → fix → ship loop, or `pr-review` alone for a one-shot read-only audit; `pr-create` runs `design-gate` Mode B on UI diffs; both suggest `test-gate`/`perf-audit` when warranted rather than running them — run those yourself when the change calls for it. PR already open and the user wants safe findings auto-fixed and pushed → `pr-create --resolve` instead.
 8. Feature built and needs end-to-end evidence across roles, states, inputs, and devices → `feature-e2e-test`
 9. Shipping → add `deployment`
 10. Prompts, agent instructions, LLM features, or improving how the agent loop itself runs → `ai-engineering`, `evals-scaffold`, and [references/prompt-loop-engineering.md](references/prompt-loop-engineering.md)
-
-**Project-planning sub-skills:** `project-planning-product` · `project-planning-ux` · `project-planning-engineering` · `project-planning-ai` — load via orchestrator or invoke directly for a domain slice.
 
 Invoke explicitly with `/skill-name` when auto-discovery is insufficient.
 
@@ -172,13 +170,12 @@ This skill stays technology- and task-shape-agnostic on purpose. Pair it with:
 | Need | Use |
 |---|---|
 | Reviewing a diff before opening a PR | `pr-review` |
-| Preparing and opening the PR | `pr-create` |
-| Auto-fixing findings on an already-open PR | `pr-resolve` |
+| Preparing and opening the PR (or auto-fixing an open PR via `--resolve`) | `pr-create` |
 | Test coverage and test quality | `test-gate` |
 | Deploy pipelines, environments, rollbacks | `deployment` |
 | Security-sensitive changes (deep, structured pass) | `pr-review` (Security lens) + `gitleaks` |
 | Spec-driven feature delivery | `sdd` |
-| Multi-layer routing across backend/frontend/architecture/deployment/AI | `fullstack-orchestration` |
+| Multi-layer routing across backend/frontend/architecture/deployment/AI | [references/routing.md](references/routing.md) |
 | Language idioms | the matching `<language>-standards` skill ([map](references/language-standards.md)) |
 | Framework and runtime idioms | the matching stack skill (`backend-node`, `backend-go`, `backend-jvm`, `frontend-engineering`, `frontend-vue`, `astro`) — always defer to these for how code should look; this skill only governs how carefully to verify and ship it |
 

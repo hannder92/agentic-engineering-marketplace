@@ -1,8 +1,3 @@
----
-name: pr-resolve
-description: Runs a pr-review-grade audit against an open PR's diff, then automatically fixes and pushes the findings that are safe and mechanical to auto-resolve (lint/type errors, dead code, missing straightforward tests, naming, docs/type drift, well-scoped correctness bugs) — while always escalating Blocking/High-severity findings and anything touching security, secrets, auth, migrations, or a public API contract to the user instead of auto-fixing them. Use for /pr-resolve, "auto-fix this PR", "resolve the review findings and push", or when the user wants a review that closes its own loop instead of stopping at a report. Requires an existing open PR on a non-default branch; never pushes to main/master and never force-pushes.
----
-
 # PR Resolve (review → auto-fix → push)
 
 Closes the loop that `/pr-review` deliberately leaves open: instead of stopping at a
@@ -97,7 +92,7 @@ reverted-and-escalated.
   ask once — "push these N verified fixes to PR #<X>?" — before pushing. This mirrors
   `/pr-create`'s single ship-gate confirmation rather than a per-fix ask, since every
   fix was already gated on passing the real test suite.
-- `--auto` mode: push without that confirmation. Invoking `/pr-resolve --auto` is
+- `--auto` mode: push without that confirmation. Invoking `/pr-create --resolve --auto` is
   itself the user's standing authorization for this run's pushes — it is not license to
   loosen the auto-fix eligibility rule above, which stays identical in both modes.
 - Always: `git push origin HEAD` (plain push to the existing PR branch). Never
@@ -111,7 +106,7 @@ reverted-and-escalated.
 Comment on the PR (`gh pr comment <PR> --body "..."`) and summarize in chat:
 
 ```markdown
-## /pr-resolve summary
+## /pr-create --resolve summary
 
 ### Auto-fixed and pushed (<N>)
 - [severity] finding — file:line — one-line description — commit <sha>

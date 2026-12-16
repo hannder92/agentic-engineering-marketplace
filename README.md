@@ -4,13 +4,13 @@ Cross-tool, AI-first full-stack engineering skills and lean Spec-Driven Delivery
 
 Designed to work identically across **Claude Code**, **OpenAI Codex**, and **Google Gemini CLI / Antigravity** from a single canonical source.
 
-## Plugin Bundles (6 bundles · 37 skills)
+## Plugin Bundles (6 bundles · 31 skills)
 
 | Bundle | Skills | Focus |
 | --- | :---: | --- |
-| `core-engineering` | 6 | `agentic-engineer-it`, `fullstack-orchestration`, `sdd`, `architecture`, `adr`, `evals-scaffold` |
-| `quality-gates` | 7 | `pr-review`, `pr-create`, `pr-resolve`, `design-gate`, `feature-e2e-test`, `test-gate`, `perf-audit` |
-| `product-planning` | 6 | `project-evaluate`, `project-planning`, `project-planning-product`, `project-planning-ux`, `project-planning-engineering`, `project-planning-ai` |
+| `core-engineering` | 5 | `agentic-engineer-it` (+ multi-layer routing), `sdd`, `architecture`, `adr`, `evals-scaffold` |
+| `quality-gates` | 6 | `pr-review`, `pr-create` (+ `--resolve` mode), `design-gate`, `feature-e2e-test`, `test-gate`, `perf-audit` |
+| `product-planning` | 2 | `project-evaluate`, `project-planning` (`--product`/`--ux`/`--engineering`/`--ai` progressive slices) |
 | `backend-infra` | 7 | `backend-node`, `backend-go`, `backend-jvm`, `api-standards`, `observability-standards`, `deployment`, `ai-engineering` |
 | `frontend-web` | 3 | `frontend-engineering`, `frontend-vue`, `astro` |
 | `language-standards` | 8 | `typescript-standards`, `python-standards`, `go-standards`, `java-standards`, `kotlin-standards`, `rust-standards`, `sql-standards`, `shell-standards` |
@@ -54,7 +54,7 @@ cp -rL plugins/core-engineering <your-repo>/.agents/plugins/core-engineering
 ```text
 .
 ├── .claude-plugin/marketplace.json   # Claude Code / Codex marketplace catalog
-├── skills/<name>/SKILL.md            # Canonical source of truth (37 skills, skills.sh compatible)
+├── skills/<name>/SKILL.md            # Canonical source of truth (31 skills, skills.sh compatible)
 ├── plugins/<bundle>/                 # 6 modular bundles (zero file duplication)
 │   ├── plugin.json                   # Antigravity plugin manifest
 │   ├── .claude-plugin/plugin.json    # Claude Code / Codex plugin manifest

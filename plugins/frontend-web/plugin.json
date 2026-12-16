@@ -2,7 +2,7 @@
   "name": "frontend-web",
   "displayName": "Frontend Web",
   "description": "Modern frontend engineering standards and implementation workflows for React/Next.js App Router, Vue 3/Nuxt, and Astro web applications.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
     "name": "Johann Medina"
   },
