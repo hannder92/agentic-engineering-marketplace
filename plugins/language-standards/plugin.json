@@ -2,7 +2,7 @@
   "name": "language-standards",
   "displayName": "Language Standards",
   "description": "Idiomatic language standards and review checklists for TypeScript, Python, Go, Java, Kotlin, Rust, SQL/PostgreSQL, and Bash/POSIX shell.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Johann Medina"
   },

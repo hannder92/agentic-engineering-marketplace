@@ -1,6 +1,6 @@
 {
   "name": "core-engineering",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "AI-first full-stack role skill with multi-layer routing, lean spec-driven delivery (SDD), architecture boundaries, ADRs, and fixed-task eval scaffolding.",
   "author": {
     "name": "Johann Medina"

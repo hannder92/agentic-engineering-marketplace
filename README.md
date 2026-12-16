@@ -2,7 +2,7 @@
 
 Cross-tool, AI-first full-stack engineering skills and lean Spec-Driven Delivery (SDD) bundles built on the open [Agent Skills](https://agentskills.io) standard.
 
-Designed to work identically across **Claude Code**, **OpenAI Codex**, and **Google Gemini CLI / Antigravity** from a single canonical source.
+Designed to work identically across **Claude Code**, **OpenAI Codex**, and **Google Gemini CLI / Antigravity** from self-contained, zero-symlink plugin bundles.
 
 ## Plugin Bundles (6 bundles · 31 skills)
 
@@ -32,21 +32,17 @@ Designed to work identically across **Claude Code**, **OpenAI Codex**, and **Goo
 npx skills add hannder92/agentic-engineering-marketplace --skill sdd
 npx skills add hannder92/agentic-engineering-marketplace --skill agentic-engineer-it
 
-# Or list and pick interactively
+# Or list and pick interactively (auto-discovers all 31 skills)
 npx skills add hannder92/agentic-engineering-marketplace
 ```
 
 ### Antigravity (Local or Workspace Plugin Bundle)
 
-Each directory under `plugins/<bundle>/` ships a compliant `plugin.json` manifest:
+Each directory under `plugins/<bundle>/` is self-contained and ships a compliant `plugin.json` manifest:
 
 ```bash
-# User-global plugin
-ln -s /path/to/agentic-engineering-marketplace/plugins/core-engineering \
-  ~/.gemini/config/plugins/core-engineering
-
-# Or workspace-scoped plugin
-cp -rL plugins/core-engineering <your-repo>/.agents/plugins/core-engineering
+# Workspace-scoped plugin
+cp -r plugins/core-engineering <your-repo>/.agents/plugins/core-engineering
 ```
 
 ## Repository Architecture
@@ -54,14 +50,15 @@ cp -rL plugins/core-engineering <your-repo>/.agents/plugins/core-engineering
 ```text
 .
 ├── .claude-plugin/marketplace.json   # Claude Code / Codex marketplace catalog
-├── skills/<name>/SKILL.md            # Canonical source of truth (31 skills, skills.sh compatible)
-├── plugins/<bundle>/                 # 6 modular bundles (zero file duplication)
+├── plugins/<bundle>/                 # 6 self-contained bundles (zero symlinks; Windows & cache safe)
 │   ├── plugin.json                   # Antigravity plugin manifest
 │   ├── .claude-plugin/plugin.json    # Claude Code / Codex plugin manifest
 │   ├── README.md
-│   └── skills/<name> -> ../../../skills/<name>
+│   └── skills/<name>/SKILL.md        # Canonical skill source (auto-discovered by npx skills)
 ├── scripts/validate.py               # Deterministic CI & local validator
-└── .github/workflows/ci.yml          # Validation + gitleaks secret scanning
+├── tests/test_validate.py            # Validator unit tests
+├── evals/                            # Fixed trigger & workflow eval suite (E1–E10)
+└── .github/workflows/ci.yml          # Validation + unit tests + gitleaks
 ```
 
 ## Validation
@@ -70,6 +67,7 @@ Run before committing or opening a PR:
 
 ```bash
 python3 scripts/validate.py
+python3 -m unittest discover -s tests -v
 gitleaks git --staged
 ```
 

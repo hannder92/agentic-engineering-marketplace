@@ -28,6 +28,13 @@ FORBIDDEN_HOST_LEAKS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bAskUserQuestion\b"),
     re.compile(r"\bbrowser MCP\b", re.IGNORECASE),
 )
+RETIRED_SKILL_REFS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"\bfullstack-orchestration\b"),
+    re.compile(r"\bpr-resolve\b"),
+    re.compile(r"\bproject-planning-(?:product|ux|engineering|ai)\b"),
+    re.compile(r"\bsdd-(?:workflow|start|specify|plan|tasks|implement|verify|review|check|signoff)\b"),
+    re.compile(r"\bsdt-test-plan\b"),
+)
 MAX_SKILL_LINES = 500
 MAX_DESCRIPTION_CHARS = 260
 
@@ -48,7 +55,10 @@ def _parse_frontmatter(text: str) -> tuple[str | None, str | None]:
         r"^description:\s*(.+?)(?=\n[a-zA-Z_-]+:|\Z)", fm, re.DOTALL | re.MULTILINE
     )
     name = name_match.group(1).strip().strip("\"'") if name_match else None
-    desc = desc_match.group(1).strip().strip("\"'") if desc_match else None
+    desc = None
+    if desc_match:
+        raw = desc_match.group(1).strip().strip("\"'").lstrip(">-| ").strip()
+        desc = re.sub(r"\s+", " ", raw)
     return name, desc
 
 
@@ -68,181 +78,224 @@ def _check_relative_links(md_path: Path, text: str) -> list[ValidationError]:
     return errors
 
 
-def validate_skills(repo_root: Path) -> tuple[set[str], list[ValidationError]]:
-    skills_dir = repo_root / "skills"
+def _validate_skill_dir(skill_dir: Path, *, repo_root: Path) -> list[ValidationError]:
     errors: list[ValidationError] = []
-    skill_names: set[str] = set()
+    rel_dir = str(skill_dir.relative_to(repo_root))
 
-    if not skills_dir.is_dir():
-        return skill_names, [ValidationError("skills/", "missing canonical skills directory")]
-
-    for entry in sorted(skills_dir.iterdir()):
-        if not entry.is_dir():
-            continue
-        skill_md = entry / "SKILL.md"
-        if not skill_md.is_file():
-            errors.append(ValidationError(str(entry), "missing SKILL.md"))
-            continue
-
-        skill_names.add(entry.name)
-        text = skill_md.read_text(encoding="utf-8")
-        lines = text.splitlines()
-        name, desc = _parse_frontmatter(text)
-
-        if name != entry.name:
-            errors.append(
-                ValidationError(str(skill_md), f"frontmatter name {name!r} != folder {entry.name!r}")
+    if skill_dir.is_symlink():
+        return [
+            ValidationError(
+                rel_dir,
+                "skill directory must be a real directory, not a symlink (breaks Claude Code cache and Windows)",
             )
-        if not desc:
-            errors.append(ValidationError(str(skill_md), "missing frontmatter description"))
-        elif len(desc) > MAX_DESCRIPTION_CHARS:
+        ]
+
+    skill_md = skill_dir / "SKILL.md"
+    if not skill_md.is_file():
+        return [ValidationError(rel_dir, "missing SKILL.md")]
+
+    text = skill_md.read_text(encoding="utf-8")
+    lines = text.splitlines()
+    name, desc = _parse_frontmatter(text)
+    rel_md = str(skill_md.relative_to(repo_root))
+
+    if name != skill_dir.name:
+        errors.append(
+            ValidationError(rel_md, f"frontmatter name {name!r} != folder {skill_dir.name!r}")
+        )
+    if not desc:
+        errors.append(ValidationError(rel_md, "missing frontmatter description"))
+    elif len(desc) > MAX_DESCRIPTION_CHARS:
+        errors.append(
+            ValidationError(
+                rel_md, f"description length {len(desc)} exceeds {MAX_DESCRIPTION_CHARS}"
+            )
+        )
+    if len(lines) > MAX_SKILL_LINES:
+        errors.append(ValidationError(rel_md, f"{len(lines)} lines exceeds {MAX_SKILL_LINES}"))
+
+    for file_path in sorted(skill_dir.rglob("*")):
+        if file_path.is_symlink():
             errors.append(
                 ValidationError(
-                    str(skill_md), f"description length {len(desc)} exceeds {MAX_DESCRIPTION_CHARS}"
+                    str(file_path.relative_to(repo_root)),
+                    "symlinks are forbidden inside self-contained plugin bundles",
                 )
             )
-        if len(lines) > MAX_SKILL_LINES:
-            errors.append(
-                ValidationError(str(skill_md), f"{len(lines)} lines exceeds {MAX_SKILL_LINES}")
-            )
+            continue
+        if file_path.suffix != ".md" or not file_path.is_file():
+            continue
+        content = file_path.read_text(encoding="utf-8")
+        rel_file = str(file_path.relative_to(repo_root))
+        errors.extend(_check_relative_links(file_path, content))
+        for pattern in FORBIDDEN_HOST_LEAKS:
+            if pattern.search(content):
+                errors.append(
+                    ValidationError(rel_file, f"host-specific leak matched {pattern.pattern}")
+                )
+        for pattern in RETIRED_SKILL_REFS:
+            if pattern.search(content):
+                errors.append(
+                    ValidationError(rel_file, f"stale retired skill ref matched {pattern.pattern}")
+                )
 
-        for file_path in sorted(entry.rglob("*.md")):
-            content = file_path.read_text(encoding="utf-8")
-            errors.extend(_check_relative_links(file_path, content))
-            for pattern in FORBIDDEN_HOST_LEAKS:
-                if pattern.search(content):
-                    errors.append(
-                        ValidationError(
-                            str(file_path), f"host-specific leak matched {pattern.pattern}"
-                        )
-                    )
-
-    return skill_names, errors
+    return errors
 
 
-def validate_marketplace(
-    repo_root: Path, canonical_skills: set[str]
-) -> list[ValidationError]:
+def validate_repo(repo_root: Path) -> tuple[int, int, list[ValidationError]]:
+    """Validate marketplace manifest, plugin bundles, and skills.
+
+    Returns (skill_count, plugin_count, errors).
+    """
     errors: list[ValidationError] = []
     mkt_path = repo_root / ".claude-plugin" / "marketplace.json"
+    plugins_root = repo_root / "plugins"
+
     if not mkt_path.is_file():
-        return [ValidationError(str(mkt_path), "missing marketplace.json")]
+        return 0, 0, [ValidationError(".claude-plugin/marketplace.json", "missing marketplace.json")]
+    if not plugins_root.is_dir():
+        return 0, 0, [ValidationError("plugins/", "missing plugins directory")]
 
     try:
         mkt = json.loads(mkt_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as err:
-        return [ValidationError(str(mkt_path), f"invalid JSON: {err}")]
+        return 0, 0, [ValidationError(".claude-plugin/marketplace.json", f"invalid JSON: {err}")]
 
     for field in ("name", "version", "owner", "plugins"):
         if field not in mkt:
-            errors.append(ValidationError(str(mkt_path), f"missing required field: {field}"))
+            errors.append(
+                ValidationError(".claude-plugin/marketplace.json", f"missing required field: {field}")
+            )
 
     plugins = mkt.get("plugins")
     if not isinstance(plugins, list) or not plugins:
-        errors.append(ValidationError(str(mkt_path), "plugins must be a non-empty list"))
-        return errors
+        errors.append(
+            ValidationError(".claude-plugin/marketplace.json", "plugins must be a non-empty list")
+        )
+        return 0, 0, errors
 
+    resolved_root = repo_root.resolve()
     seen_plugins: set[str] = set()
-    assigned_skills: dict[str, list[str]] = {}
+    skill_owners: dict[str, list[str]] = {}
+    disk_plugin_dirs = {p.name for p in plugins_root.iterdir() if p.is_dir()}
 
     for entry in plugins:
         if not isinstance(entry, dict):
-            errors.append(ValidationError(str(mkt_path), "plugin entry must be an object"))
+            errors.append(
+                ValidationError(".claude-plugin/marketplace.json", "plugin entry must be an object")
+            )
             continue
         pname = entry.get("name")
         source = entry.get("source")
         if not isinstance(pname, str) or not pname:
-            errors.append(ValidationError(str(mkt_path), "plugin entry missing string name"))
+            errors.append(
+                ValidationError(".claude-plugin/marketplace.json", "plugin entry missing string name")
+            )
             continue
         if pname in seen_plugins:
-            errors.append(ValidationError(str(mkt_path), f"duplicate plugin name: {pname}"))
+            errors.append(
+                ValidationError(".claude-plugin/marketplace.json", f"duplicate plugin name: {pname}")
+            )
         seen_plugins.add(pname)
 
-        if not isinstance(source, str):
-            errors.append(ValidationError(str(mkt_path), f"plugin {pname}: source must be a path string"))
+        if not isinstance(source, str) or not source.startswith("./"):
+            errors.append(
+                ValidationError(
+                    ".claude-plugin/marketplace.json",
+                    f"plugin {pname}: source must be a relative './...' path",
+                )
+            )
             continue
 
         pdir = (repo_root / source).resolve()
-        if not pdir.is_dir():
-            errors.append(ValidationError(str(mkt_path), f"plugin {pname}: missing source dir {source}"))
+        if not pdir.is_relative_to(resolved_root) or not pdir.is_dir():
+            errors.append(
+                ValidationError(
+                    ".claude-plugin/marketplace.json",
+                    f"plugin {pname}: source {source} does not resolve inside repository",
+                )
+            )
             continue
 
         # Antigravity plugin.json strict validation
         agy_path = pdir / "plugin.json"
+        rel_agy = str(agy_path.relative_to(resolved_root))
         if not agy_path.is_file():
-            errors.append(ValidationError(str(agy_path), "missing Antigravity plugin.json"))
+            errors.append(ValidationError(rel_agy, "missing Antigravity plugin.json"))
         else:
             agy = json.loads(agy_path.read_text(encoding="utf-8"))
             unknown = set(agy.keys()) - AGY_ALLOWED_PLUGIN_FIELDS
             if unknown:
                 errors.append(
-                    ValidationError(str(agy_path), f"unknown top-level fields: {sorted(unknown)}")
+                    ValidationError(rel_agy, f"unknown top-level fields: {sorted(unknown)}")
                 )
             if agy.get("name") != pname:
-                errors.append(
-                    ValidationError(str(agy_path), f"name {agy.get('name')!r} != {pname!r}")
-                )
+                errors.append(ValidationError(rel_agy, f"name {agy.get('name')!r} != {pname!r}"))
             prompts = agy.get("suggestedPrompts", [])
-            if len(prompts) > 3:
-                errors.append(ValidationError(str(agy_path), "suggestedPrompts exceeds 3 items"))
+            if not isinstance(prompts, list) or len(prompts) > 3 or any(
+                not isinstance(item, str) or not item.strip() for item in prompts
+            ):
+                errors.append(
+                    ValidationError(rel_agy, "suggestedPrompts must be a list of <=3 non-empty strings")
+                )
 
         # Claude Code / Codex .claude-plugin/plugin.json
         claude_path = pdir / ".claude-plugin" / "plugin.json"
+        rel_claude = str(claude_path.relative_to(resolved_root))
         if not claude_path.is_file():
-            errors.append(ValidationError(str(claude_path), "missing .claude-plugin/plugin.json"))
+            errors.append(ValidationError(rel_claude, "missing .claude-plugin/plugin.json"))
         else:
             claude = json.loads(claude_path.read_text(encoding="utf-8"))
             if claude.get("name") != pname:
                 errors.append(
-                    ValidationError(str(claude_path), f"name {claude.get('name')!r} != {pname!r}")
+                    ValidationError(rel_claude, f"name {claude.get('name')!r} != {pname!r}")
                 )
             if claude.get("version") != entry.get("version"):
                 errors.append(
-                    ValidationError(str(claude_path), "version mismatch with marketplace.json")
+                    ValidationError(rel_claude, "version mismatch with marketplace.json")
                 )
 
-        # Validate plugin skill symlinks
         pskills_dir = pdir / "skills"
         if not pskills_dir.is_dir():
-            errors.append(ValidationError(str(pskills_dir), "missing skills/ directory"))
+            errors.append(
+                ValidationError(str(pskills_dir.relative_to(resolved_root)), "missing skills/ dir")
+            )
             continue
+
         for item in sorted(pskills_dir.iterdir()):
-            target = item.resolve()
-            if not (target / "SKILL.md").is_file():
-                errors.append(ValidationError(str(item), "symlink does not resolve to a valid skill"))
+            if not item.is_dir() and not item.is_symlink():
                 continue
-            assigned_skills.setdefault(item.name, []).append(pname)
+            skill_owners.setdefault(item.name, []).append(pname)
+            errors.extend(_validate_skill_dir(item, repo_root=resolved_root))
 
-    # Check 1-to-1 coverage between canonical skills/ and bundles
-    orphans = canonical_skills - set(assigned_skills.keys())
-    for orphan in sorted(orphans):
-        errors.append(ValidationError(f"skills/{orphan}", "skill is not included in any plugin bundle"))
+    unlisted_dirs = disk_plugin_dirs - seen_plugins
+    for unlisted in sorted(unlisted_dirs):
+        errors.append(
+            ValidationError(f"plugins/{unlisted}", "plugin directory missing from marketplace.json")
+        )
 
-    for sname, owners in sorted(assigned_skills.items()):
+    for sname, owners in sorted(skill_owners.items()):
         if len(owners) > 1:
             errors.append(
-                ValidationError(f"skills/{sname}", f"skill assigned to multiple bundles: {owners}")
+                ValidationError(f"skill:{sname}", f"duplicate skill across bundles: {owners}")
             )
 
-    return errors
+    return len(skill_owners), len(seen_plugins), errors
 
 
 def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
-    canonical_skills, skill_errors = validate_skills(repo_root)
-    mkt_errors = validate_marketplace(repo_root, canonical_skills)
-    all_errors = [*skill_errors, *mkt_errors]
+    skill_count, plugin_count, errors = validate_repo(repo_root)
 
-    if all_errors:
-        print(f"FAILED: {len(all_errors)} validation error(s) found:")
-        for err in all_errors:
+    if errors:
+        print(f"FAILED: {len(errors)} validation error(s) found:")
+        for err in errors:
             print(f"  - {err.path}: {err.message}")
         return 1
 
     print(
-        f"OK: validated {len(canonical_skills)} canonical skills across "
-        f"{len(list((repo_root / 'plugins').iterdir()))} plugin bundles "
-        "(Antigravity + Claude Code + Codex + skills.sh manifests)."
+        f"OK: validated {skill_count} self-contained skills across {plugin_count} plugin bundles "
+        "(zero symlinks; Claude Code + Codex + Antigravity + skills.sh compliant)."
     )
     return 0
 

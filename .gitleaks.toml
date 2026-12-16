@@ -7,7 +7,7 @@ useDefault = true
 description = "Allow benign UI design-token + responsive/a11y prose in pr-review skill"
 regexTarget = "line"
 paths = [
-  '''^skills/pr-review/SKILL\.md$''',
+  '''^(skills|plugins/quality-gates/skills)/pr-review/SKILL\.md$''',
 ]
 regexes = [
   '''design-token consistency, responsive/a11y checks''',

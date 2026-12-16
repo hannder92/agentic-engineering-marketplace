@@ -17,8 +17,11 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Validate skills, manifests, symlinks, and links
+      - name: Validate marketplace manifests and self-contained skills
         run: python3 scripts/validate.py
+
+      - name: Run validator unit tests
+        run: python3 -m unittest discover -s tests -v
 
       - name: Scan for secrets with gitleaks
         uses: gitleaks/gitleaks-action@v3
