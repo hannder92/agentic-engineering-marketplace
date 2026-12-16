@@ -1,0 +1,15 @@
+{
+  "name": "frontend-web",
+  "displayName": "Frontend Web",
+  "description": "Modern frontend engineering standards and implementation workflows for React/Next.js App Router, Vue 3/Nuxt, and Astro web applications.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "suggestedPrompts": [
+    "Build a Next.js App Router feature with clean Server/Client boundaries",
+    "Implement a Vue 3 Composition API component with Pinia state",
+    "Create a content-first Astro page with minimal client JavaScript"
+  ]
+}

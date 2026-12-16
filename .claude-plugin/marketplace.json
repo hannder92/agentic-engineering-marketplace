@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "agentic-engineering",
+  "version": "1.0.0",
+  "description": "Cross-tool AI-first full-stack engineering skills and lean SDD bundles for Claude Code, OpenAI Codex, and Google Gemini / Antigravity.",
+  "owner": {
+    "name": "Johann Medina"
+  },
+  "plugins": [
+    {
+      "name": "core-engineering",
+      "version": "1.0.0",
+      "description": "AI-first full-stack role skill, lean spec-driven delivery (SDD), multi-layer orchestration, architecture boundaries, ADRs, and fixed-task eval scaffolding.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "development",
+      "keywords": [
+        "sdd",
+        "agentic",
+        "architecture",
+        "adr",
+        "evals",
+        "workflow"
+      ],
+      "source": "./plugins/core-engineering"
+    },
+    {
+      "name": "quality-gates",
+      "version": "1.0.0",
+      "description": "Pre-code design review, multi-disciplinary PR review and ship loop, automated E2E variant testing, diff-coverage gating, and web/backend performance audits.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "testing",
+      "keywords": [
+        "code-review",
+        "pr",
+        "e2e",
+        "testing",
+        "performance",
+        "design-gate"
+      ],
+      "source": "./plugins/quality-gates"
+    },
+    {
+      "name": "product-planning",
+      "version": "1.0.0",
+      "description": "Go/no-go product evaluation and greenfield SaaS planning across business strategy, UX/UI flows, technical architecture, and AI/agent design.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "planning",
+      "keywords": [
+        "product",
+        "saas",
+        "discovery",
+        "ux",
+        "prd",
+        "planning"
+      ],
+      "source": "./plugins/product-planning"
+    },
+    {
+      "name": "backend-infra",
+      "version": "1.0.0",
+      "description": "Backend service engineering for Node/TypeScript, Go, and JVM stacks, plus REST/GraphQL API design, observability, CI/CD deployment, and LLM/RAG integration.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "backend",
+      "keywords": [
+        "backend",
+        "go",
+        "jvm",
+        "nodejs",
+        "api",
+        "observability",
+        "devops",
+        "ai"
+      ],
+      "source": "./plugins/backend-infra"
+    },
+    {
+      "name": "frontend-web",
+      "version": "1.0.0",
+      "description": "Modern frontend engineering standards and implementation workflows for React/Next.js App Router, Vue 3/Nuxt, and Astro web applications.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "frontend",
+      "keywords": [
+        "frontend",
+        "react",
+        "nextjs",
+        "vue",
+        "astro",
+        "ui"
+      ],
+      "source": "./plugins/frontend-web"
+    },
+    {
+      "name": "language-standards",
+      "version": "1.0.0",
+      "description": "Idiomatic language standards and review checklists for TypeScript, Python, Go, Java, Kotlin, Rust, SQL/PostgreSQL, and Bash/POSIX shell.",
+      "author": {
+        "name": "Johann Medina"
+      },
+      "category": "standards",
+      "keywords": [
+        "typescript",
+        "python",
+        "go",
+        "java",
+        "kotlin",
+        "rust",
+        "sql",
+        "shell"
+      ],
+      "source": "./plugins/language-standards"
+    }
+  ]
+}

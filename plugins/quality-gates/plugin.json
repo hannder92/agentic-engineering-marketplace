@@ -1,0 +1,15 @@
+{
+  "name": "quality-gates",
+  "displayName": "Quality Gates",
+  "description": "Pre-code design review, multi-disciplinary PR review and ship loop, automated E2E variant testing, diff-coverage gating, and web/backend performance audits.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "suggestedPrompts": [
+    "Run a pre-implementation design gate on this plan",
+    "Test this feature end to end across its variant matrix",
+    "Review my branch diff and prepare a clean pull request"
+  ]
+}

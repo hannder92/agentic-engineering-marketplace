@@ -1,0 +1,15 @@
+{
+  "name": "language-standards",
+  "displayName": "Language Standards",
+  "description": "Idiomatic language standards and review checklists for TypeScript, Python, Go, Java, Kotlin, Rust, SQL/PostgreSQL, and Bash/POSIX shell.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "suggestedPrompts": [
+    "Review these TypeScript and SQL migrations against language standards",
+    "Apply modern Python typing, error handling, and uv standards",
+    "Audit these Go, Rust, or shell scripts for idioms and safety"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "core-engineering",
+  "displayName": "Core Engineering",
+  "description": "AI-first full-stack role skill, lean spec-driven delivery (SDD), multi-layer orchestration, architecture boundaries, ADRs, and fixed-task eval scaffolding.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "suggestedPrompts": [
+    "Start a lean SDD spec and plan for a new feature",
+    "Run the virtual team decision protocol on this architecture choice",
+    "Set up a fixed-task eval baseline for this repository"
+  ]
+}

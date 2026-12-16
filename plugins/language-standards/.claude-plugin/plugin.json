@@ -1,0 +1,20 @@
+{
+  "name": "language-standards",
+  "version": "1.0.0",
+  "description": "Idiomatic language standards and review checklists for TypeScript, Python, Go, Java, Kotlin, Rust, SQL/PostgreSQL, and Bash/POSIX shell.",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "typescript",
+    "python",
+    "go",
+    "java",
+    "kotlin",
+    "rust",
+    "sql",
+    "shell"
+  ]
+}

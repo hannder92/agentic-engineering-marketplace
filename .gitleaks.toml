@@ -1,0 +1,13 @@
+title = "gitleaks config for agentic-engineering-marketplace"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Allow benign UI design-token prose in pr-review skill"
+paths = [
+  '''^skills/pr-review/SKILL\.md$''',
+]
+regexes = [
+  '''design-token consistency''',
+]

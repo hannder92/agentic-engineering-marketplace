@@ -1,0 +1,15 @@
+{
+  "name": "product-planning",
+  "displayName": "Product Planning",
+  "description": "Go/no-go product evaluation and greenfield SaaS planning across business strategy, UX/UI flows, technical architecture, and AI/agent design.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "suggestedPrompts": [
+    "Evaluate whether this SaaS idea is worth building",
+    "Audit this existing product and produce a prioritized improvement backlog",
+    "Create a full greenfield planning pack from discovery to architecture"
+  ]
+}

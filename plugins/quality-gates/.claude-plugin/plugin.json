@@ -1,0 +1,18 @@
+{
+  "name": "quality-gates",
+  "version": "1.0.0",
+  "description": "Pre-code design review, multi-disciplinary PR review and ship loop, automated E2E variant testing, diff-coverage gating, and web/backend performance audits.",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "code-review",
+    "pr",
+    "e2e",
+    "testing",
+    "performance",
+    "design-gate"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "core-engineering",
+  "version": "1.0.0",
+  "description": "AI-first full-stack role skill, lean spec-driven delivery (SDD), multi-layer orchestration, architecture boundaries, ADRs, and fixed-task eval scaffolding.",
+  "author": {
+    "name": "Johann Medina"
+  },
+  "repository": "https://github.com/hannder92/agentic-engineering-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "sdd",
+    "agentic",
+    "architecture",
+    "adr",
+    "evals",
+    "workflow"
+  ]
+}
