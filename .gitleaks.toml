@@ -4,10 +4,11 @@ title = "gitleaks config for agentic-engineering-marketplace"
 useDefault = true
 
 [[allowlists]]
-description = "Allow benign UI design-token prose in pr-review skill"
+description = "Allow benign UI design-token + responsive/a11y prose in pr-review skill"
+regexTarget = "line"
 paths = [
   '''^skills/pr-review/SKILL\.md$''',
 ]
 regexes = [
-  '''design-token consistency''',
+  '''design-token consistency, responsive/a11y checks''',
 ]
